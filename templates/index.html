@@ -16,66 +16,8 @@
     </style>
 </head>
 <body>
-
-    <!-- ============ FRONT / HERO SECTION START ============ -->
-    <div class="cars-hero">
-        <h1>Imagine the br possibilities</h1>
-
-        <!-- 👇👇 YAHAN APNI DOWNLOAD PIC ADD KARO 👇👇 -->
-        <!-- Apni pic ko pehle 'static/images/' folder me rakho -->
-        <!-- Phir neeche 'my-car.jpg' ki jagah apni pic ka naam likho -->
-        <!-- Example: agar pic ka naam 'prius.jpg' hai to likho: images/prius.jpg -->
-        <img id="hero-img" src="{{ url_for('static', filename='images/landcruiser.jpg') }}">
-
-        <p id="hero-text">sponsored: TOYOTA LAND CRUISER</p>
-    </div>
-    <!-- ============ FRONT / HERO SECTION END ============ -->
-
-    <!-- ============ CAR LIST SECTION ============ -->
-    <div class="car-list" id="car-list"></div>
-
-    <script>
-        // 👇👇 YAHAN BHI APNI PIC ADD KARO - TAKE WO LIST ME BHI AAYE 👇👇
-        // Sab se pehli line me apni pic add ki hai
-        const cars = [
-  { name: "HONDA ACCORD", img: "/static/images/accord.png" },
-  { name: "CAMARO", img: "/static/images/Camaro.jfif" },
-  { name: "CHR", img: "/static/images/chr.jfif" },
-  { name: "LAND CRUISER", img: "/static/images/landcruiser.jpg" },
-  { name: "MARK X", img: "/static/images/mark%20x.jfif" },
-  { name: "MERCEDES", img: "/static/images/mercadis.png" },
-  { name: "MIRA", img: "/static/images/mira.png" },
-  { name: "SWIFT", img: "/static/images/swift.jfif" },
-  { name: "TOYOTA ALPHARD", img: "/static/images/Toyota%20Alphard.jfif" },
-  { name: "TOYOTA CROWN", img: "/static/images/toyota%20crown.jfif" },
-  { name: "TOYOTA PRIUS", img: "/static/images/toyota%20prius.jfif" }
-  ];
-
-        // Hero pic har 2 ghante me change hogi
-        let current = 0;
-        function changeHero() {
-            const car = cars[current];
-            document.getElementById('hero-img').src = car.img;
-            document.getElementById('hero-text').textContent = "sponsored: " + car.name;
-            current = (current + 1) % cars.length;
-        }
-        // Pehli baar apni pic dikhane ke liye
-        // changeHero();
-
-        // List banane ke liye
-        const listDiv = document.getElementById('car-list');
-        cars.forEach(car => {
-            listDiv.innerHTML += `
-                <div class="car-card">
-                    <img src="${car.img}">
-                    <p>${car.name}</p>
-                </div>
-            `;
-        });
-    </script>
-
 <header style="display:flex; justify-content:space-between; align-items:center; padding:10px 15px;">
-    <h2 style="color:purple;">cars.com</h2>
+    <h2 style="color:rgb(182, 84, 172);">cars.com</h2>
     <button id="profileBtn" onclick="checkProfile()" style="background:none; border:none; font-size:28px; cursor:pointer;">
         👤
     </button>
@@ -153,3 +95,60 @@ function doLogin() {
 </script>
 </body>
 </html>
+    <!-- ============ FRONT / HERO SECTION START ============ -->
+    <div class="cars-hero">
+        <h1>Imagine the br possibilities</h1>
+
+        <!-- 👇👇 YAHAN APNI DOWNLOAD PIC ADD KARO 👇👇 -->
+        <!-- Apni pic ko pehle 'static/images/' folder me rakho -->
+        <!-- Phir neeche 'my-car.jpg' ki jagah apni pic ka naam likho -->
+        <!-- Example: agar pic ka naam 'prius.jpg' hai to likho: images/prius.jpg -->
+        <img id="hero-img" src="{{ url_for('static', filename='images/landcruiser.jpg') }}">
+
+        <p id="hero-text">sponsored: TOYOTA LAND CRUISER</p>
+    </div>
+    <!-- ============ FRONT / HERO SECTION END ============ -->
+
+    <!-- ============ CAR LIST SECTION ============ -->
+    <div class="car-list" id="car-list"></div>
+
+    <script>
+        // 👇👇 YAHAN BHI APNI PIC ADD KARO - TAKE WO LIST ME BHI AAYE 👇👇
+        // Sab se pehli line me apni pic add ki hai
+        const cars = [
+  { name: "HONDA ACCORD", img: "/static/images/accord.png" },
+  { name: "CAMARO", img: "/static/images/Camaro.jfif" },
+  { name: "CHR", img: "/static/images/chr.jfif" },
+  { name: "LAND CRUISER", img: "/static/images/landcruiser.jpg" },
+  { name: "MARK X", img: "/static/images/mark%20x.jfif" },
+  { name: "MERCEDES", img: "/static/images/mercadis.png" },
+  { name: "MIRA", img: "/static/images/mira.png" },
+  { name: "SWIFT", img: "/static/images/swift.jfif" },
+  { name: "TOYOTA ALPHARD", img: "/static/images/Toyota%20Alphard.jfif" },
+  { name: "TOYOTA CROWN", img: "/static/images/toyota%20crown.jfif" },
+  { name: "TOYOTA PRIUS", img: "/static/images/toyota%20prius.jfif" }
+  ];
+
+        // Hero pic har 2 ghante me change hogi
+        let current = 0;
+        function changeHero() {
+            const car = cars[current];
+            document.getElementById('hero-img').src = car.img;
+            document.getElementById('hero-text').textContent = "sponsored: " + car.name;
+            current = (current + 1) % cars.length;
+        }
+        // Pehli baar apni pic dikhane ke liye
+        // changeHero();
+
+        // List banane ke liye
+        const listDiv = document.getElementById('car-list');
+        cars.forEach(car => {
+            listDiv.innerHTML += `
+                <div class="car-card">
+                    <img src="${car.img}">
+                    <p>${car.name}</p>
+                </div>
+            `;
+        });
+    </script>
+
