@@ -1,53 +1,87 @@
-{% extends "base.html" %}
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars - Front Page</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f5f5f5; }
+        .cars-hero { text-align: center; padding: 20px; background: white; }
+        .cars-hero h1 { font-size: 32px; }
+        .cars-hero img { width: 90%; max-width: 800px; height: 400px; object-fit: cover; border-radius: 15px; }
+        .cars-hero p { font-size: 18px; font-weight: bold; margin-top: 10px; }
+        .car-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 20px; }
+        .car-card { background: white; padding: 10px; border-radius: 10px; width: 200px; text-align: center; }
+        .car-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; }
+    </style>
+</head>
+<body>
 
-<div class="cars-hero">
-  <h1>Imagine the<br>possibilities</h1>
-  <img id="hero-img" src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900">
-  <p id="hero-text">sponsored: toyota prius</p>
+    <!-- ============ FRONT / HERO SECTION START ============ -->
+    <div class="cars-hero">
+        <h1>Imagine the br possibilities</h1>
+
+        <!-- 👇👇 YAHAN APNI DOWNLOAD PIC ADD KARO 👇👇 -->
+        <!-- Apni pic ko pehle 'static/images/' folder me rakho -->
+        <!-- Phir neeche 'my-car.jpg' ki jagah apni pic ka naam likho -->
+        <!-- Example: agar pic ka naam 'prius.jpg' hai to likho: images/prius.jpg -->
+        <img id="hero-img" src="{{ url_for('static', filename='images/Toyota Land Cruiser SUV.jfif') }}">
+
+        <p id="hero-text">sponsored: TOYOTA LAND CRUISER</p>
+    </div>
+    <!-- ============ FRONT / HERO SECTION END ============ -->
+
+    <!-- ============ CAR LIST SECTION ============ -->
+    <div class="car-list" id="car-list"></div>
+
+    <script>
+        // 👇👇 YAHAN BHI APNI PIC ADD KARO - TAKE WO LIST ME BHI AAYE 👇👇
+        // Sab se pehli line me apni pic add ki hai
+        const cars = [
+            { name: "TOYOTA LAND CRUISER", img: "/static/images/Toyota Land Cruiser SUV.jfif"},
+            { name: "TOYOTA PRIUS", img: "/static/images/Toyota Prius.jfif" },
+            { name: "HONDA ACORD", img: "/static/images/Accord.jfif" },
+            { name: "CAMARO", img: "/static/images/Camaro.jfif" },
+            { name: "CHR", img: "/static/images/CHR.jfif" },
+            { name: "MARK X", img: "/static/images/Mark X.jfif" },
+            { name: "MERCEDES", img: "/static/images/mercadis.png" },
+            { name: "TOYOTA PRIUS", img: "/static/images/toyota prius.jfif" },
+            { name: "TOYOTA COROLLA", img: "/static/images/toyota car.png" },
+            { name: "TOYOTA ALPHARD", img: "/static/images/Toyota Alphard.jfif" },
+            { name: "DAIHATSU", img: "/static/images/mira.png" },
+            { name: "SUZUKI SWIFT", img: "/static/images/Swift.jfif" },
 
 
-</div>
+            // --- NEECHE WALI BAQI CARS HAIN, INKO MAT CHERNA ---
+            { name: "TOYOTA PRIUS", img: "https://media.drive.com.au/obj/vehicles/..." },
+            { name: "TOYOTA COROLLA HYBRID", img: "https://cache4.pakwheels.com/..." },
+            { name: "HONDA VEZEL", img: "https://www.ultimatespecs.com/..." },
+            { name: "TOYOTA LAND CRUISER", img: "https://cache4.pakwheels.com/..." },
+            { name: "SUZUKI SWIFT", img: "https://cache4.pakwheels.com/..." }
+        ];
 
-<div class="tabs">
-  <button class="tab-btn active" onclick="showShop()">Shop cars</button>
-  <button class="tab-btn" onclick="showSell()">Sell your car</button>
-</div>
+        // Hero pic har 2 ghante me change hogi
+        let current = 0;
+        function changeHero() {
+            const car = cars[current];
+            document.getElementById('hero-img').src = car.img;
+            document.getElementById('hero-text').textContent = "sponsored: " + car.name;
+            current = (current + 1) % cars.length;
+        }
+        // Pehli baar apni pic dikhane ke liye
+        // changeHero();
 
-<form action="/cars" method="GET" class="search-box">
-  <input type="text" name="q" placeholder="Try luxury suvs under 10 lakh">
-  <button>🔍</button>
-</form>
+        // List banane ke liye
+        const listDiv = document.getElementById('car-list');
+        cars.forEach(car => {
+            listDiv.innerHTML += `
+                <div class="car-card">
+                    <img src="${car.img}">
+                    <p>${car.name}</p>
+                </div>
+            `;
+        });
+    </script>
 
-<p class="or">- Or search by -</p>
-
-<form action="/cars" method="GET" class="filters">
-  <select name="condition"><option>New/used</option><option>New</option><option>Used</option></select>
-  <select name="make"><option>Make</option><option>Toyota</option><option>Suzuki</option><option>Honda</option></select>
-  <select name="budget"><option>Budget Price</option><option value="1000000">Under 10 Lakh</option><option value="2000000">Under 20 Lakh</option></select>
-  <select name="model"><option>Model</option><option>Corolla</option><option>Mehran</option><option>Civic</option></select>
-  <button class="btn-big">Search Cars</button>
-</form>
-
-<script>
-const cars = [
-  { name: "TOYOTA PRIUS", img: "https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/driveau/upload/cms/uploads/oZA1QEbTCFa4EEpmL0gd" },
-  { name: "TOYOTA COROLLA HYBRID", img: "https://cache4.pakwheels.com/ad_pictures/1382/toyota-corolla-hybrid-s-3-2020-138243627.webp" },
-  { name: "HONDA VEZEL", img: "https://www.ultimatespecs.com/cargallery/43/11925/Honda-Vezel-2021-1.jpg" },
-  { name: "TOYOTA MARK X", img: "https://agnibrainly.netlify.app/image/2019/04/Toyota-Mark-X-Final-Edition-1.jpg" },
-  { name: "TOYOTA LAND CRUISER", img: "https://media.auto5.vn/files/hoanghai98/2021/07/01/la 6-141659.jpg" },
-  { name: "TOYOTA CROWN", img: "https://domcar.com.cy/upload/iblock/a17/a1792de3cf0c0ccd7851e98df5c9b52e.jpg" },
-  { name: "SUZUKI ALTO", img: "https://cache4.pakwheels.com/ad_pictures/1367/suzuki-alto-l-upgrade-2022-136763171.webp" },
-  { name: "DAIHATSU MIRA", img: "https://storage.yandexcloud.net/toki-bucket/japan/2026/02/18/c6691f5f6afbb380b7770f3336d50f9f.jpg" },
-  { name: "TOYOTA VITZ", img: "https://global.toyota/pages/models/images/20191018/kv/vitz_ogp_01.jpg" },
-  { name: "TOYOTA PREMIO", img: "https://img.carswp.com/toyota/premio/pictures_toyota_premio_2010_1_1280x960.jpg" },
-  { name: "TOYOTA AQUA", img: "https://assets.autobuzz.my/wp-content/uploads/2021/07/19140411/2021-Toyota-Aqua-Japan-30-768x512.jpg" },
-  { name: "TOYOTA SUPRA", img: "https://www.nastol.com.ua/pic/202010/1280x1024/nastol.com.ua-425467.jpg" }
-];
-const hour = new Date().getHours();
-const index = Math.floor(hour / 2) % 12;
-document.getElementById("hero-img").src = cars[index].img;
-document.getElementById("hero-text").innerText = "SPONSORED: " + cars[index].name;
-</script>
-
-{% endblock %}
+</body>
+</html>
