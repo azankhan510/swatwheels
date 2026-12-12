@@ -74,5 +74,82 @@
         });
     </script>
 
+<header style="display:flex; justify-content:space-between; align-items:center; padding:10px 15px;">
+    <h2 style="color:purple;">cars.com</h2>
+    <button id="profileBtn" onclick="checkProfile()" style="background:none; border:none; font-size:28px; cursor:pointer;">
+        👤
+    </button>
+</header>
+<!-- 👇 SIGN UP POPUP - CENTER ME 👇 -->
+<div id="signupModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
+    <div style="background:white; width:90%; max-width:350px; padding:20px; border-radius:15px; text-align:center; position:relative;">
+        <span onclick="closeModal()" style="position:absolute; right:15px; top:10px; font-size:22px; cursor:pointer;">✖</span>
+        <h2>Create Account</h2>
+        <p>Sign up to view your profile</p>
+        <input id="signupName" type="text" placeholder="Full Name" style="width:90%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ccc;"><br>
+        <input id="signupEmail" type="email" placeholder="Email" style="width:90%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ccc;"><br>
+        <input id="signupPass" type="password" placeholder="Password" style="width:90%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ccc;"><br>
+        <button onclick="doSignup()" style="width:95%; padding:12px; background:purple; color:white; border:none; border-radius:8px; font-size:16px; margin-top:10px;">Sign Up</button>
+        <p style="font-size:14px;">Already have account? <a href="#" onclick="doLogin()">Login</a></p>
+    </div>
+</div>
+
+<div id="profileModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
+    <div style="background:white; width:90%; max-width:350px; padding:20px; border-radius:15px; text-align:center; position:relative;">
+        <span onclick="closeModal()" style="position:absolute; right:15px; top:10px; font-size:22px; cursor:pointer;">✖</span>
+        <div style="font-size:60px;">👤</div>
+        <h2 id="profileName">User Name</h2>
+        <p id="profileEmail">user@gmail.com</p>
+        <button onclick="doLogout()" style="width:95%; padding:12px; background:red; color:white; border:none; border-radius:8px; margin-top:10px;">Logout</button>
+    </div>
+  <script>
+function checkProfile() {
+    // Check karo user login hai ya nahi
+    let user = localStorage.getItem('user');
+
+    if (user) {
+        // Agar LOGIN hai -> Profile dikhao
+        let userData = JSON.parse(user);
+        document.getElementById('profileName').innerText = userData.name;
+        document.getElementById('profileEmail').innerText = userData.email;
+        document.getElementById('profileModal').style.display = 'flex';
+    } else {
+        // Agar REGISTER NAHI hai -> Center me Sign Up dikhao
+        document.getElementById('signupModal').style.display = 'flex';
+    }
+}
+
+function closeModal() {
+    document.getElementById('signupModal').style.display = 'none';
+    document.getElementById('profileModal').style.display = 'none';
+}
+
+function doSignup() {
+    let name = document.getElementById('signupName').value;
+    let email = document.getElementById('signupEmail').value;
+    let pass = document.getElementById('signupPass').value;
+
+    if (name == "" || email == "") {
+        alert("Please fill name and email!");
+        return;
+    }
+
+    // User ko save kar lo
+    localStorage.setItem('user', JSON.stringify({ name: name, email: email }));
+    alert("Sign Up Ho Gaya!");
+    closeModal();
+    checkProfile(); // Ab profile khul jayega
+}
+
+function doLogout() {
+    localStorage.removeItem('user');
+    closeModal();
+    alert("Logged Out!");
+}
+
+function doLogin() {
+    alert("Login wala page yahan aayega - Abhi Sign Up karo");
+}
+</script>
 </body>
 </html>
