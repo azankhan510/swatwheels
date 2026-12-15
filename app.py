@@ -377,7 +377,7 @@ def search_cars_db(brand="", model="", budget="", fuel="", transmission=""):
 def home():
     cars = get_all_cars()
     shwrooms = get_all_showrooms()
-    return render_template('index.html', cars=cars, showrooms=shwrooms)
+    return render_template('index.html', cars=cars, showrooms=shwrooms, shwrooms=shwrooms)
 
 def get_all_showrooms():
     conn = sqlite3.connect("swat_wheels.db")

@@ -1,156 +1,230 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cars - Front Page</title>
-    <style>
-        body { margin: 0; font-family: Arial, sans-serif; background: #f5f5f5; }
-        .cars-hero { text-align: center; padding: 20px; background: white; }
-        .cars-hero h1 { font-size: 32px; }
-        .cars-hero img { width: 90%; max-width: 800px; height: 400px; object-fit: cover; border-radius: 15px; }
-        .cars-hero p { font-size: 18px; font-weight: bold; margin-top: 10px; }
-        .car-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 20px; }
-        .car-card { background: white; padding: 10px; border-radius: 10px; width: 200px; text-align: center; }
-        .car-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; }
-    </style>
-</head>
-<body>
-<header style="display:flex; justify-content:space-between; align-items:center; padding:10px 15px;">
-    <h2 style="color:rgb(182, 84, 172);">cars.com</h2>
-    <button id="profileBtn" onclick="checkProfile()" style="background:none; border:none; font-size:28px; cursor:pointer;">
-        👤
-    </button>
+{% extends "base.html" %}
+
+{% block content %}
+<header class="topbar">
+    <a class="brand" href="/" aria-label="SwatWheels home">
+        <span class="brand-mark">SW</span>
+        <span>Swat<span>Wheels</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="/#inventory">Shop</a>
+        <a href="/#brands">Sell</a>
+        <a href="/#showrooms">Showrooms</a>
+        <a href="/#why-us">About</a>
+    </nav>
+
+    <div class="header-actions">
+        <a class="saved-link" href="/profile" aria-label="Saved vehicles">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.35-7-10.5A4.5 4.5 0 0 1 12 7.1a4.5 4.5 0 0 1 7 3.4C19 16.65 12 21 12 21Z"/></svg>
+        </a>
+        {% if session.get('current_user') %}
+            <a class="account-button" href="/profile">My account</a>
+        {% else %}
+            <a class="account-button" href="/login">Sign in</a>
+        {% endif %}
+        <button class="menu-button" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
 </header>
-<!-- 👇 SIGN UP POPUP - CENTER ME 👇 -->
-<div id="signupModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
-    <div style="background:white; width:90%; max-width:350px; padding:20px; border-radius:15px; text-align:center; position:relative;">
-        <span onclick="closeModal()" style="position:absolute; right:15px; top:10px; font-size:22px; cursor:pointer;">✖</span>
-        <h2>Create Account</h2>
-        <p>Sign up to view your profile</p>
-        <input id="signupName" type="text" placeholder="Full Name" style="width:90%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ccc;"><br>
-        <input id="signupEmail" type="email" placeholder="Email" style="width:90%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ccc;"><br>
-        <input id="signupPass" type="password" placeholder="Password" style="width:90%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ccc;"><br>
-        <button onclick="doSignup()" style="width:95%; padding:12px; background:purple; color:white; border:none; border-radius:8px; font-size:16px; margin-top:10px;">Sign Up</button>
-        <p style="font-size:14px;">Already have account? <a href="#" onclick="doLogin()">Login</a></p>
-    </div>
-</div>
 
-<div id="profileModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
-    <div style="background:white; width:90%; max-width:350px; padding:20px; border-radius:15px; text-align:center; position:relative;">
-        <span onclick="closeModal()" style="position:absolute; right:15px; top:10px; font-size:22px; cursor:pointer;">✖</span>
-        <div style="font-size:60px;">👤</div>
-        <h2 id="profileName">User Name</h2>
-        <p id="profileEmail">user@gmail.com</p>
-        <button onclick="doLogout()" style="width:95%; padding:12px; background:red; color:white; border:none; border-radius:8px; margin-top:10px;">Logout</button>
-    </div>
-  <script>
-function checkProfile() {
-    // Check karo user login hai ya nahi
-    let user = localStorage.getItem('user');
+<main>
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <p class="eyebrow">Find the right car for you</p>
+            <h1>Search less.<br>Drive more.</h1>
+            <p class="hero-copy">Compare trusted listings, explore local showrooms and find your next car in one place.</p>
+        </div>
 
-    if (user) {
-        // Agar LOGIN hai -> Profile dikhao
-        let userData = JSON.parse(user);
-        document.getElementById('profileName').innerText = userData.name;
-        document.getElementById('profileEmail').innerText = userData.email;
-        document.getElementById('profileModal').style.display = 'flex';
-    } else {
-        // Agar REGISTER NAHI hai -> Center me Sign Up dikhao
-        document.getElementById('signupModal').style.display = 'flex';
-    }
-}
+        <div class="search-panel">
+            <div class="search-tabs" role="tablist">
+                <button class="search-tab active" type="button" data-tab="new">Buy</button>
+                <button class="search-tab" type="button" data-tab="used">Sell</button>
+            </div>
 
-function closeModal() {
-    document.getElementById('signupModal').style.display = 'none';
-    document.getElementById('profileModal').style.display = 'none';
-}
-
-function doSignup() {
-    let name = document.getElementById('signupName').value;
-    let email = document.getElementById('signupEmail').value;
-    let pass = document.getElementById('signupPass').value;
-
-    if (name == "" || email == "") {
-        alert("Please fill name and email!");
-        return;
-    }
-
-    // User ko save kar lo
-    localStorage.setItem('user', JSON.stringify({ name: name, email: email }));
-    alert("Sign Up Ho Gaya!");
-    closeModal();
-    checkProfile(); // Ab profile khul jayega
-}
-
-function doLogout() {
-    localStorage.removeItem('user');
-    closeModal();
-    alert("Logged Out!");
-}
-
-function doLogin() {
-    alert("Login wala page yahan aayega - Abhi Sign Up karo");
-}
-</script>
-</body>
-</html>
-    <!-- ============ FRONT / HERO SECTION START ============ -->
-    <div class="cars-hero">
-        <h1>Imagine the br possibilities</h1>
-
-        <!-- 👇👇 YAHAN APNI DOWNLOAD PIC ADD KARO 👇👇 -->
-        <!-- Apni pic ko pehle 'static/images/' folder me rakho -->
-        <!-- Phir neeche 'my-car.jpg' ki jagah apni pic ka naam likho -->
-        <!-- Example: agar pic ka naam 'prius.jpg' hai to likho: images/prius.jpg -->
-        <img id="hero-img" src="{{ url_for('static', filename='images/landcruiser.jpg') }}">
-
-        <p id="hero-text">sponsored: TOYOTA LAND CRUISER</p>
-    </div>
-    <!-- ============ FRONT / HERO SECTION END ============ -->
-
-    <!-- ============ CAR LIST SECTION ============ -->
-    <div class="car-list" id="car-list"></div>
-
-    <script>
-        // 👇👇 YAHAN BHI APNI PIC ADD KARO - TAKE WO LIST ME BHI AAYE 👇👇
-        // Sab se pehli line me apni pic add ki hai
-        const cars = [
-  { name: "HONDA ACCORD", img: "/static/images/accord.png" },
-  { name: "CAMARO", img: "/static/images/Camaro.jfif" },
-  { name: "CHR", img: "/static/images/chr.jfif" },
-  { name: "LAND CRUISER", img: "/static/images/landcruiser.jpg" },
-  { name: "MARK X", img: "/static/images/mark%20x.jfif" },
-  { name: "MERCEDES", img: "/static/images/mercadis.png" },
-  { name: "MIRA", img: "/static/images/mira.png" },
-  { name: "SWIFT", img: "/static/images/swift.jfif" },
-  { name: "TOYOTA ALPHARD", img: "/static/images/Toyota%20Alphard.jfif" },
-  { name: "TOYOTA CROWN", img: "/static/images/toyota%20crown.jfif" },
-  { name: "TOYOTA PRIUS", img: "/static/images/toyota%20prius.jfif" }
-  ];
-
-        // Hero pic har 2 ghante me change hogi
-        let current = 0;
-        function changeHero() {
-            const car = cars[current];
-            document.getElementById('hero-img').src = car.img;
-            document.getElementById('hero-text').textContent = "sponsored: " + car.name;
-            current = (current + 1) % cars.length;
-        }
-        // Pehli baar apni pic dikhane ke liye
-        // changeHero();
-
-        // List banane ke liye
-        const listDiv = document.getElementById('car-list');
-        cars.forEach(car => {
-            listDiv.innerHTML += `
-                <div class="car-card">
-                    <img src="${car.img}">
-                    <p>${car.name}</p>
+            <form class="search-form" action="/search" method="GET">
+                <div class="search-field search-field-wide">
+                    <label for="brand">Make</label>
+                    <select id="brand" name="brand">
+                        <option value="">Any make</option>
+                        <option>Toyota</option>
+                        <option>Honda</option>
+                        <option>Suzuki</option>
+                        <option>Daihatsu</option>
+                        <option>Hyundai</option>
+                        <option>Kia</option>
+                    </select>
                 </div>
-            `;
-        });
-    </script>
-    </body>
-</html>
+                <div class="search-field">
+                    <label for="model">Model</label>
+                    <input id="model" name="model" type="text" placeholder="Any model">
+                </div>
+                <div class="search-field">
+                    <label for="budget">Price</label>
+                    <select id="budget" name="budget">
+                        <option value="">Any budget</option>
+                        <option value="under_10">Under Rs. 10 lakh</option>
+                        <option value="10_20">Rs. 10-20 lakh</option>
+                        <option value="20_30">Rs. 20-30 lakh</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label for="fuel">Fuel</label>
+                    <select id="fuel" name="fuel">
+                        <option value="">All fuel types</option>
+                        <option>Petrol</option>
+                        <option>Hybrid</option>
+                        <option>Diesel</option>
+                        <option>Electric</option>
+                    </select>
+                </div>
+                <button class="search-button" type="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+                    Search
+                </button>
+            </form>
+        </div>
+    </section>
 
+    <section class="quick-links" id="brands">
+        <div class="section-heading compact">
+            <div>
+                <p class="eyebrow dark">Browse inventory</p>
+                <h2>Shop by body style</h2>
+            </div>
+            <a href="/search">View all</a>
+        </div>
+        <div class="brand-grid">
+            {% set styles = [
+                ('SUV', 'landcruiser.jpg'),
+                ('Sedan', 'accord.png'),
+                ('Hatchback', 'swift.jfif'),
+                ('Hybrid', 'toyota prius.jfif'),
+                ('Luxury', 'mercadis.png'),
+                ('Compact', 'mira.png')
+            ] %}
+            {% for name, image in styles %}
+            <a class="style-card" href="/search?model={{ name }}">
+                <div class="style-image"><img src="{{ url_for('static', filename='images/' + image) }}" alt="{{ name }}"></div>
+                <strong>{{ name }}</strong>
+                <span>Browse vehicles <b>→</b></span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="inventory-section" id="inventory">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow dark">Fresh arrivals</p>
+                <h2>Featured vehicles</h2>
+            </div>
+            <a class="outline-link" href="/search">View all vehicles</a>
+        </div>
+
+        <div class="inventory-grid">
+            {% if cars %}
+                {% set fallback_images = ['accord.png','Camaro.jfif','chr.jfif','landcruiser.jpg','mark x.jfif','mercadis.png','mira.png','swift.jfif','Toyota Alphard.jfif','toyota crown.jfif','toyota prius.jfif'] %}
+                {% for car in cars[:8] %}
+                <article class="vehicle-card">
+                    <a class="vehicle-image" href="/car/{{ car.id }}">
+                        <img src="{{ url_for('static', filename='images/' + fallback_images[loop.index0 % fallback_images|length]) }}" alt="{{ car.brand }} {{ car.model }}">
+                        <span class="condition">{{ car.condition or 'Used' }}</span>
+                        <button class="save-button" type="button" aria-label="Save vehicle">♡</button>
+                    </a>
+                    <div class="vehicle-info">
+                        <p class="vehicle-year">{{ car.year }} · {{ car.transmission }}</p>
+                        <h3><a href="/car/{{ car.id }}">{{ car.brand }} {{ car.model }}</a></h3>
+                        <p class="vehicle-location">{{ car.location or 'Swat, Pakistan' }}</p>
+                        <div class="vehicle-footer">
+                            <strong>Rs. {{ car.price }}</strong>
+                            <span>{{ car.milage }} km</span>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            {% else %}
+                {% set featured = [
+                    ('2024','Toyota','Land Cruiser','54,000,000','Automatic','12,000','landcruiser.jpg'),
+                    ('2023','Honda','Accord','9,850,000','Automatic','18,500','accord.png'),
+                    ('2022','Mercedes-Benz','C-Class','14,500,000','Automatic','21,000','mercadis.png'),
+                    ('2024','Toyota','Prius','8,250,000','Hybrid','8,400','toyota prius.jfif'),
+                    ('2021','Suzuki','Swift','4,150,000','Automatic','31,000','swift.jfif'),
+                    ('2023','Toyota','Alphard','12,900,000','Automatic','16,300','Toyota Alphard.jfif')
+                ] %}
+                {% for year, brand, model, price, transmission, milage, image in featured %}
+                <article class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="{{ url_for('static', filename='images/' + image) }}" alt="{{ brand }} {{ model }}">
+                        <span class="condition">Used</span>
+                        <button class="save-button" type="button" aria-label="Save vehicle">♡</button>
+                    </div>
+                    <div class="vehicle-info">
+                        <p class="vehicle-year">{{ year }} · {{ transmission }}</p>
+                        <h3>{{ brand }} {{ model }}</h3>
+                        <p class="vehicle-location">Swat, Pakistan</p>
+                        <div class="vehicle-footer">
+                            <strong>Rs. {{ price }}</strong>
+                            <span>{{ milage }} km</span>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="showroom-section" id="showrooms">
+        <div class="showroom-copy">
+            <p class="eyebrow">Trusted local partners</p>
+            <h2>Buy with confidence at a showroom near you.</h2>
+            <p>Explore verified dealers, compare available cars and contact a showroom directly.</p>
+            <a href="/special-search">Explore showrooms</a>
+        </div>
+        <div class="showroom-visual">
+            <img src="{{ url_for('static', filename='images/Toyota car.png') }}" alt="Toyota vehicle">
+        </div>
+    </section>
+
+    <section class="benefits" id="why-us">
+        <article><span>01</span><h3>Transparent listings</h3><p>Clear details and local market information.</p></article>
+        <article><span>02</span><h3>Trusted showrooms</h3><p>Discover established dealers near you.</p></article>
+        <article><span>03</span><h3>Easy search</h3><p>Filter quickly by make, model and budget.</p></article>
+    </section>
+</main>
+
+<footer>
+    <a class="brand footer-brand" href="/"><span class="brand-mark">SW</span><span>Swat<span>Wheels</span></span></a>
+    <p>© 2026 SwatWheels. Find your next drive.</p>
+    <a href="/login">Sign in</a>
+</footer>
+
+<script>
+document.querySelectorAll('.search-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.search-tab').forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+        if (tab.dataset.tab === 'used') {
+            window.location.href = '/add_car';
+        }
+    });
+});
+
+document.querySelectorAll('.save-button').forEach(button => {
+    button.addEventListener('click', event => {
+        event.preventDefault();
+        button.classList.toggle('saved');
+        button.textContent = button.classList.contains('saved') ? '♥' : '♡';
+    });
+});
+
+const menuButton = document.querySelector('.menu-button');
+const nav = document.querySelector('.main-nav');
+menuButton.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+{% endblock %}
