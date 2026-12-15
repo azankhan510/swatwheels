@@ -341,7 +341,7 @@ def get_models_for_brand(brand):
     }
     return models.get(brand, [])
 
-def search_cars_db(brand="", model="", budget="", fuel="", transmission=""):
+def search_cars_db(brand="", engine_cc="", year="", model="", budget="", fuel="", transmission=""):
     conn = sqlite3.connect("swat_wheels.db")
     conn.row_factory = sqlite3.Row
     cur = conn.cursor()
@@ -352,6 +352,12 @@ def search_cars_db(brand="", model="", budget="", fuel="", transmission=""):
     if brand:
         query += " AND brand = ?"
         params.append(brand)
+    if engine_cc:
+        query += " AND engine_cc = ?"
+        params.append(engine_cc)
+    if year:
+        query += " AND year = ?"
+        params.append(year)
     if model:
         query += " AND model = ?"
         params.append(model)
